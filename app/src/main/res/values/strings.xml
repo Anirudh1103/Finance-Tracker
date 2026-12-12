@@ -2,4 +2,11 @@
     <string name="app_name">Finance Tracker</string>
     <string name="brand_tagline">Smart clarity for every dollar</string>
     <string name="brand_logo_content_description">Finance Tracker logo</string>
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Sign in to manage your accounts, budgets, and insights.</string>
+    <string name="login_credentials_header">Account Credentials</string>
+    <string name="login_sign_in_cta">Sign In</string>
+    <string name="login_forgot_password">Forgot password?</string>
+    <string name="login_no_account_prompt">Don\'t have an account?</string>
+    <string name="login_sign_up_cta">Sign up</string>
 </resources>

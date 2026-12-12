@@ -9,7 +9,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.financetracker.app.ui.navigation.FinanceTrackerNavHost
 import com.financetracker.app.ui.theme.FinanceTrackerTheme
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         val androidSplash = installSplashScreen()
