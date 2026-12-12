@@ -1,0 +1,45 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Outer rounded badge frame -->
+    <path
+        android:fillColor="#115E59"
+        android:pathData="M26,18L82,18A8,8 0,0 1,90 26L90,82A8,8 0,0 1,82 90L26,90A8,8 0,0 1,18 82L18,26A8,8 0,0 1,26 18Z" />
+
+    <!-- Subtle inner border highlight for startup contrast -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M27,20L81,20A7,7 0,0 1,88 27L88,81A7,7 0,0 1,81 88L27,88A7,7 0,0 1,20 81L20,27A7,7 0,0 1,27 20Z"
+        android:strokeWidth="2"
+        android:strokeColor="#5EEAD4" />
+
+    <!-- Stylized ascending ledger bars -->
+    <path
+        android:fillColor="#99F6E4"
+        android:pathData="M31,64L39,64A2,2 0,0 1,41 66L41,74A2,2 0,0 1,39 76L31,76A2,2 0,0 1,29 74L29,66A2,2 0,0 1,31 64Z" />
+    <path
+        android:fillColor="#5EEAD4"
+        android:pathData="M48,54L56,54A2,2 0,0 1,58 56L58,74A2,2 0,0 1,56 76L48,76A2,2 0,0 1,46 74L46,56A2,2 0,0 1,48 54Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M65,40L73,40A2,2 0,0 1,75 42L75,74A2,2 0,0 1,73 76L65,76A2,2 0,0 1,63 74L63,42A2,2 0,0 1,65 40Z" />
+
+    <!-- Upward growth trend line & apex indicator -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M32,54L50,42L60,46L75,31"
+        android:strokeWidth="4"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M66,31L75,31L75,40"
+        android:strokeWidth="4"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

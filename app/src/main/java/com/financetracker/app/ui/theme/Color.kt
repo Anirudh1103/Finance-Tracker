@@ -19,3 +19,12 @@ val LightBackground = Color(0xFFF8FAFC)
 val LightSurface = Color(0xFFFFFFFF)
 val DarkBackground = Color(0xFF0B1120)
 val DarkSurface = Color(0xFF111827)
+
+// Splash & brand identity tokens
+val SplashGradientStart = Color(0xFF042F2E)
+val SplashGradientMid = Color(0xFF0B4F4A)
+val SplashGradientEnd = Color(0xFF0B1120)
+val BrandAccentMint = Color(0xFF5EEAD4)
+val BrandBadgeSurface = Color(0xFF115E59)
+val BrandOnSplashPrimary = Color(0xFFF8FAFC)
+val BrandOnSplashSecondary = Color(0xFFCCFBF1)
