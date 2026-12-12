@@ -1,6 +1,5 @@
 package com.financetracker.app.ui.screens.splash
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -29,7 +28,6 @@ import com.financetracker.app.ui.components.BrandLogoStyle
 import com.financetracker.app.ui.theme.BrandOnSplashPrimary
 import com.financetracker.app.ui.theme.BrandOnSplashSecondary
 import com.financetracker.app.ui.theme.FinanceTrackerTheme
-import com.financetracker.app.ui.theme.SplashGradientStart
 
 /**
  * Branded splash screen UI following Finance Tracker's Material 3 visual hierarchy.
@@ -41,14 +39,18 @@ import com.financetracker.app.ui.theme.SplashGradientStart
 @Composable
 fun SplashScreen(
     modifier: Modifier = Modifier,
-    phase: SplashLayoutPhase = SplashLayoutPhase.Settled
+    phase: SplashLayoutPhase = SplashLayoutPhase.Settled,
+    animateBackground: Boolean = true
 ) {
-    BoxWithConstraints(
-        modifier = modifier
-            .fillMaxSize()
-            .background(SplashGradientStart)
-            .systemBarsPadding()
+    SplashBackground(
+        modifier = modifier,
+        animateBackground = animateBackground
     ) {
+        BoxWithConstraints(
+            modifier = Modifier
+                .fillMaxSize()
+                .systemBarsPadding()
+        ) {
         val metrics = resolveSplashLayoutMetrics(maxWidth = maxWidth, maxHeight = maxHeight)
         val lockupAlpha = if (phase == SplashLayoutPhase.Opening) 0f else 1f
 
@@ -101,6 +103,7 @@ fun SplashScreen(
                 style = MaterialTheme.typography.labelMedium,
                 color = BrandOnSplashSecondary.copy(alpha = 0.5f * lockupAlpha)
             )
+        }
         }
     }
 }
