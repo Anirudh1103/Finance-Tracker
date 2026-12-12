@@ -1,6 +1,5 @@
 package com.financetracker.app.ui.screens.splash
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -18,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -29,7 +29,6 @@ import com.financetracker.app.ui.components.BrandLogoStyle
 import com.financetracker.app.ui.theme.BrandOnSplashPrimary
 import com.financetracker.app.ui.theme.BrandOnSplashSecondary
 import com.financetracker.app.ui.theme.FinanceTrackerTheme
-import com.financetracker.app.ui.theme.SplashGradientStart
 
 /**
  * Branded splash screen UI following Finance Tracker's Material 3 visual hierarchy.
@@ -41,14 +40,21 @@ import com.financetracker.app.ui.theme.SplashGradientStart
 @Composable
 fun SplashScreen(
     modifier: Modifier = Modifier,
-    phase: SplashLayoutPhase = SplashLayoutPhase.Settled
+    phase: SplashLayoutPhase = SplashLayoutPhase.Settled,
+    animateBackground: Boolean = true,
+    animateEntrance: Boolean = phase == SplashLayoutPhase.Settled
 ) {
-    BoxWithConstraints(
-        modifier = modifier
-            .fillMaxSize()
-            .background(SplashGradientStart)
-            .systemBarsPadding()
+    val logoEntrance = rememberSplashLogoEntranceState(animate = animateEntrance)
+
+    SplashBackground(
+        modifier = modifier,
+        animateBackground = animateBackground
     ) {
+        BoxWithConstraints(
+            modifier = Modifier
+                .fillMaxSize()
+                .systemBarsPadding()
+        ) {
         val metrics = resolveSplashLayoutMetrics(maxWidth = maxWidth, maxHeight = maxHeight)
         val lockupAlpha = if (phase == SplashLayoutPhase.Opening) 0f else 1f
 
@@ -63,7 +69,12 @@ fun SplashScreen(
         ) {
             BrandLogo(
                 size = metrics.logoSize,
-                style = BrandLogoStyle.Splash
+                style = BrandLogoStyle.Splash,
+                modifier = Modifier.graphicsLayer {
+                    scaleX = logoEntrance.scale
+                    scaleY = logoEntrance.scale
+                    alpha = logoEntrance.alpha
+                }
             )
 
             Spacer(modifier = Modifier.height(metrics.logoToTitleSpacing))
@@ -101,6 +112,7 @@ fun SplashScreen(
                 style = MaterialTheme.typography.labelMedium,
                 color = BrandOnSplashSecondary.copy(alpha = 0.5f * lockupAlpha)
             )
+        }
         }
     }
 }

@@ -1,0 +1,41 @@
+name: Request GitHub Copilot review
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  pull-requests: write
+  issues: write
+
+jobs:
+  copilot-review:
+    if: >-
+      github.event.issue.pull_request != null &&
+      github.event.comment.body == '/copilot-review' &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request Copilot review
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+        shell: bash
+        run: |
+          if gh pr edit "$PR_NUMBER" --repo "$GH_REPO" --add-reviewer "@copilot" >/dev/null 2>&1; then
+            if gh issue comment "$PR_NUMBER" --repo "$GH_REPO" --body "GitHub Copilot review has been requested." >/dev/null 2>&1; then
+              echo "Copilot review requested for pull request #$PR_NUMBER."
+            else
+              echo "Copilot review was requested for pull request #$PR_NUMBER, but the confirmation comment could not be posted." >&2
+              exit 1
+            fi
+          else
+            echo "Failed to request a Copilot review for pull request #$PR_NUMBER." >&2
+            if gh issue comment "$PR_NUMBER" --repo "$GH_REPO" --body "The request for a GitHub Copilot review failed. A repository maintainer may need to check Copilot review availability and repository permissions." >/dev/null 2>&1; then
+              echo "Posted a failure notice on pull request #$PR_NUMBER."
+            else
+              echo "Could not post a failure notice on pull request #$PR_NUMBER." >&2
+            fi
+            exit 1
+          fi
