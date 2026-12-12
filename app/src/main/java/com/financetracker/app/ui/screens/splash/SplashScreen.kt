@@ -41,13 +41,15 @@ fun SplashScreen(
     modifier: Modifier = Modifier,
     phase: SplashLayoutPhase = SplashLayoutPhase.Settled,
     animateBackground: Boolean = true,
-    animateEntrance: Boolean = phase == SplashLayoutPhase.Settled
+    animateEntrance: Boolean = phase == SplashLayoutPhase.Settled,
+    isExiting: Boolean = false
 ) {
     val showText = phase == SplashLayoutPhase.Settled
     val sequence = rememberSplashEntranceSequence(
         animate = animateEntrance,
         showText = showText
     )
+    val exitState = rememberSplashExitVisualState(isExiting = isExiting)
 
     SplashBackground(
         modifier = modifier,
@@ -57,6 +59,11 @@ fun SplashScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .systemBarsPadding()
+                .graphicsLayer {
+                    alpha = exitState.contentAlpha
+                    scaleX = exitState.contentScale
+                    scaleY = exitState.contentScale
+                }
         ) {
         val metrics = resolveSplashLayoutMetrics(maxWidth = maxWidth, maxHeight = maxHeight)
 
