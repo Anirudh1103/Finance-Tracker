@@ -16,7 +16,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -44,7 +43,11 @@ fun SplashScreen(
     animateBackground: Boolean = true,
     animateEntrance: Boolean = phase == SplashLayoutPhase.Settled
 ) {
-    val logoEntrance = rememberSplashLogoEntranceState(animate = animateEntrance)
+    val showText = phase == SplashLayoutPhase.Settled
+    val sequence = rememberSplashEntranceSequence(
+        animate = animateEntrance,
+        showText = showText
+    )
 
     SplashBackground(
         modifier = modifier,
@@ -56,7 +59,6 @@ fun SplashScreen(
                 .systemBarsPadding()
         ) {
         val metrics = resolveSplashLayoutMetrics(maxWidth = maxWidth, maxHeight = maxHeight)
-        val lockupAlpha = if (phase == SplashLayoutPhase.Opening) 0f else 1f
 
         Column(
             modifier = Modifier
@@ -71,9 +73,9 @@ fun SplashScreen(
                 size = metrics.logoSize,
                 style = BrandLogoStyle.Splash,
                 modifier = Modifier.graphicsLayer {
-                    scaleX = logoEntrance.scale
-                    scaleY = logoEntrance.scale
-                    alpha = logoEntrance.alpha
+                    scaleX = sequence.logo.scale
+                    scaleY = sequence.logo.scale
+                    alpha = sequence.logo.alpha
                 }
             )
 
@@ -88,7 +90,10 @@ fun SplashScreen(
                 },
                 color = BrandOnSplashPrimary,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.alpha(lockupAlpha)
+                modifier = Modifier.graphicsLayer {
+                    alpha = sequence.title.alpha
+                    translationY = sequence.title.translationYDp.dp.toPx()
+                }
             )
 
             Spacer(modifier = Modifier.height(metrics.titleToTaglineSpacing))
@@ -98,7 +103,10 @@ fun SplashScreen(
                 style = MaterialTheme.typography.bodyLarge,
                 color = BrandOnSplashSecondary.copy(alpha = 0.86f),
                 textAlign = TextAlign.Center,
-                modifier = Modifier.alpha(lockupAlpha)
+                modifier = Modifier.graphicsLayer {
+                    alpha = sequence.tagline.alpha
+                    translationY = sequence.tagline.translationYDp.dp.toPx()
+                }
             )
         }
 
@@ -110,7 +118,10 @@ fun SplashScreen(
             Text(
                 text = stringResource(id = R.string.app_name).uppercase(),
                 style = MaterialTheme.typography.labelMedium,
-                color = BrandOnSplashSecondary.copy(alpha = 0.5f * lockupAlpha)
+                color = BrandOnSplashSecondary.copy(alpha = 0.5f),
+                modifier = Modifier.graphicsLayer {
+                    alpha = sequence.tagline.alpha
+                }
             )
         }
         }
