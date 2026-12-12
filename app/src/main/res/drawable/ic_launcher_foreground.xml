@@ -3,7 +3,30 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+
+    <!-- Sized within the 66dp adaptive icon safe zone (21..87) -->
+    <path
+        android:fillColor="#99F6E4"
+        android:pathData="M33,63L40,63A2,2 0,0 1,42 65L42,73A2,2 0,0 1,40 75L33,75A2,2 0,0 1,31 73L31,65A2,2 0,0 1,33 63Z" />
+    <path
+        android:fillColor="#5EEAD4"
+        android:pathData="M49,54L56,54A2,2 0,0 1,58 56L58,73A2,2 0,0 1,56 75L49,75A2,2 0,0 1,47 73L47,56A2,2 0,0 1,49 54Z" />
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M36,36h36v8H44v8h22v8H44v12h-8V36z" />
+        android:pathData="M65,42L72,42A2,2 0,0 1,74 44L74,73A2,2 0,0 1,72 75L65,75A2,2 0,0 1,63 73L63,44A2,2 0,0 1,65 42Z" />
+
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M34,53L50,43L59,46L73,33"
+        android:strokeWidth="3.8"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M65,33L73,33L73,41"
+        android:strokeWidth="3.8"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
 </vector>

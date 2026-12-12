@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Finance Tracker</string>
+    <string name="brand_tagline">Smart clarity for every dollar</string>
+    <string name="brand_logo_content_description">Finance Tracker logo</string>
 </resources>
