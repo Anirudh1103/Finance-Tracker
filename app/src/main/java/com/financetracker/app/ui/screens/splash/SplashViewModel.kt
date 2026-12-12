@@ -6,6 +6,8 @@ import androidx.lifecycle.viewModelScope
 import com.financetracker.app.data.repository.DefaultStartupSessionRepository
 import com.financetracker.app.domain.model.AuthStatus
 import com.financetracker.app.domain.repository.StartupSessionRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -28,7 +30,8 @@ sealed interface SplashUiState {
  * Resolves required startup state immediately upon initialization without imposing
  * a fixed minimum splash timer, and guards against duplicate navigation dispatches.
  */
-class SplashViewModel(
+@HiltViewModel
+class SplashViewModel @Inject constructor(
     private val sessionRepository: StartupSessionRepository
 ) : ViewModel() {
 

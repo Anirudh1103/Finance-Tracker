@@ -4,14 +4,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.financetracker.app.data.repository.DefaultStartupSessionRepository
-import com.financetracker.app.domain.repository.StartupSessionRepository
 import com.financetracker.app.ui.screens.DashboardScreen
 import com.financetracker.app.ui.screens.auth.LoginScreen
 import com.financetracker.app.ui.screens.splash.SplashScreen
@@ -27,8 +25,7 @@ import com.financetracker.app.ui.screens.splash.splashDestinationExitTransition
 @Composable
 fun FinanceTrackerNavHost(
     modifier: Modifier = Modifier,
-    navController: NavHostController = rememberNavController(),
-    sessionRepository: StartupSessionRepository = DefaultStartupSessionRepository()
+    navController: NavHostController = rememberNavController()
 ) {
     NavHost(
         navController = navController,
@@ -39,9 +36,7 @@ fun FinanceTrackerNavHost(
             route = AppRoutes.SPLASH,
             exitTransition = { splashDestinationExitTransition() }
         ) {
-            val splashViewModel: SplashViewModel = viewModel(
-                factory = SplashViewModel.provideFactory(sessionRepository)
-            )
+            val splashViewModel: SplashViewModel = hiltViewModel()
             val uiState by splashViewModel.uiState.collectAsStateWithLifecycle()
 
             LaunchedEffect(uiState) {
