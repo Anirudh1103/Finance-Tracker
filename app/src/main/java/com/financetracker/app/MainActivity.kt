@@ -7,7 +7,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import com.financetracker.app.ui.screens.splash.SplashScreen
+import com.financetracker.app.ui.navigation.FinanceTrackerNavHost
 import com.financetracker.app.ui.theme.FinanceTrackerTheme
 
 class MainActivity : ComponentActivity() {
@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             FinanceTrackerTheme {
-                SplashScreen()
+                FinanceTrackerNavHost()
             }
         }
     }
