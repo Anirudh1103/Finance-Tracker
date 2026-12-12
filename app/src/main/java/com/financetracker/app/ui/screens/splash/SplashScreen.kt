@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -40,8 +41,11 @@ import com.financetracker.app.ui.theme.FinanceTrackerTheme
 fun SplashScreen(
     modifier: Modifier = Modifier,
     phase: SplashLayoutPhase = SplashLayoutPhase.Settled,
-    animateBackground: Boolean = true
+    animateBackground: Boolean = true,
+    animateEntrance: Boolean = phase == SplashLayoutPhase.Settled
 ) {
+    val logoEntrance = rememberSplashLogoEntranceState(animate = animateEntrance)
+
     SplashBackground(
         modifier = modifier,
         animateBackground = animateBackground
@@ -65,7 +69,12 @@ fun SplashScreen(
         ) {
             BrandLogo(
                 size = metrics.logoSize,
-                style = BrandLogoStyle.Splash
+                style = BrandLogoStyle.Splash,
+                modifier = Modifier.graphicsLayer {
+                    scaleX = logoEntrance.scale
+                    scaleY = logoEntrance.scale
+                    alpha = logoEntrance.alpha
+                }
             )
 
             Spacer(modifier = Modifier.height(metrics.logoToTitleSpacing))
